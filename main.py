@@ -1,6 +1,6 @@
 import asyncio
 from aiogram import Bot, Dispatcher
-from aiogram.filters import CommandStart
+from aiogram.filters import CommandStart,Command
 from aiogram.types import Message
 import os
 from dotenv import load_dotenv
@@ -13,6 +13,18 @@ dp = Dispatcher()
 @dp.message(CommandStart())
 async def start(message:Message):
     await message.answer("hello world")
+
+@dp.message(Command("jardem"))
+async def jardem(message:Message):
+    await message.answer(f"admin @Kpakona")
+
+@dp.message(Command("admin"))
+async def admin(message:Message):
+    await message.answer(f"admin @Kpakona")
+
+@dp.message(Command("my"))
+async def my(message:Message):
+    await message.answer(f"my 😂")
 
 async def main():
     print("bot istedi...")
